@@ -25,6 +25,7 @@ GRANT CREATE VIEW TO chinook;
 
 
 
+
 CONNECT chinook/chinook@localhost:1521/xepdb1;
 
 

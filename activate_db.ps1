@@ -6,6 +6,7 @@ $env:NLS_LANG = "FRENCH_FRANCE.AL32UTF8"
 
 # Indique à Oracle SQL*Plus de charger login.sql depuis le dossier courant
 $env:SQLPATH = (Get-Location).Path
+$env:ORACLE_PATH = (Get-Location).Path
 $env:ORACLE_SID = "XE"
 
 # Connexion directe au schéma chinook
