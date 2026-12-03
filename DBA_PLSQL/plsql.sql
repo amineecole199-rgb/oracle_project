@@ -385,6 +385,19 @@ END;
 
 
 
+-- Procedure augmenter_prix (Amine ELHAMRI)
+create or replace procedure augmenter_prix(
+  p_genre IN VARCHAR2 ,
+  p_percent in number 
+  )IS --equivalent {}
 
-
+  begin
+  update track t 
+  set Unitprice = Unitprice*(1+p_percent/100)
+  where genreid =(select genreid
+                   from genre 
+                  where name=p_genre );
+ DBMS_OUTPUT.PUT_LINE(sql%rowcount||'morceaux mis a jour pour le genre : '||p_genre);
+end ;
+/
 
