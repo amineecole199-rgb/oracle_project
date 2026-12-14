@@ -1,0 +1,26 @@
+﻿
+Session modifiée.
+
+
+TABLESPACE_NAME 	       Taille (Mo) Libre (Mo)
+------------------------------ ----------- ----------
+SYSTEM				       280	 1,56
+SYSAUX				       440	23,69
+UNDOTBS1			       100	90,56
+USERS					 5	 1,75
+TBS_CHINOOK				50	   49
+
+
+       SID    SERIAL# USERNAME	      STATUS
+---------- ---------- --------------- --------
+       127	13017 SYS	      ACTIVE
+
+
+GRANTEE 	OWNER	   TABLE_NAME		  PRIVILEGE
+--------------- ---------- ---------------------- ------------
+CAISSIER	CHINOOK    INVOICE		  SELECT
+CAISSIER	CHINOOK    INVOICELINE		  SELECT
+CAISSIER	CHINOOK    TRACK		  SELECT
+CAISSIER	CHINOOK    VUE_CLIENTS_CAISSE	  SELECT
+SUPERVISEUR	CHINOOK    EMPLOYEE		  SELECT
+

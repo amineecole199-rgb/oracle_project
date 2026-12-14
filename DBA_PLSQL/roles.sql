@@ -1,20 +1,32 @@
-connect / as sysdba ;
+connect / as sysdba 
 alter session set  container = XEPDB1 ;
 show con_name ; 
 
 
 create role caissier ;
 grant create session to caissier ;
-grant  select on chinook.Customer  to caissier  ;
 grant select on chinook.Invoice to caissier;
 grant select on chinook.InvoiceLine to caissier;
 grant select on chinook.Track to caissier; 
+GRANT select on chinook.VUE_CLIENTS_CAISSE to caissier;
 
-create User amine no authentication;--ne possede pas de  schema . 
+
+
+create role superviseur  ;
+grant create session to superviseur ;
+grant select on chinook.employee to superviseur ; 
+
 grant create session to amine;
+grant dba to amine ;
 
-create User caisse_1 identified by chinook ;
 grant create session to caisse_1 ;
 grant caissier to caisse_1;
 
+grant create session to chaimae;
+grant dba to chaimae;
 
+grant create session to hanae;
+grant dba to hanae;
+
+
+alter user caisse_1 Profile prof_caisse; 
