@@ -1,0 +1,21 @@
+﻿
+Procédure PL/SQL terminée avec succès.
+
+
+Table créée.
+
+
+Procédure créée.
+
+
+Fonction créée.
+
+Media charge : pochette_album1.png (71 octets)
+
+Procédure PL/SQL terminée avec succès.
+
+
+  MEDIA_ID   ALBUM_ID TITRE_MEDIA				 MIME_TYPE    BLOB_OCTETS CLOB_CHARS BFILE_EXISTE
+---------- ---------- ------------------------------------------ ------------ ----------- ---------- ------------
+	 1	    1 Pochette AC/DC - For Those About To Rock	 image/png	       71	  75		1
+

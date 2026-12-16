@@ -1,0 +1,73 @@
+﻿
+Procédure PL/SQL terminée avec succès.
+
+
+Table créée.
+
+
+Déclencheur créé.
+
+
+Package créé.
+
+
+Corps de package créé.
+
+
+CUSTOMERID NOM_COMPLET		     TOTAL_DEPENSE CATEGORIE
+---------- ------------------------- ------------- ------------
+         6 Helena HolÃ½                      49,62 VIP
+	26 Richard Cunningham		     47,62 VIP
+	57 Luis Rojas			     46,62 VIP
+        45 Ladislav KovÃ¡cs                  45,62 VIP
+	46 Hugh O'Reilly		     45,62 VIP
+
+
+   ALBUMID TITLE				DUREE_MIN
+---------- ----------------------------------- ----------
+	 1 For Those About To Rock We Salute Y	    40,01
+	   ou
+
+	 2 Balls to the Wall			     5,71
+	 3 Restless and Wild			     14,3
+	 4 Let There Be Rock			    40,89
+	 5 Big Ones				    73,53
+
+
+    CA_USA  CA_FRANCE  CA_CANADA
+---------- ---------- ----------
+    523,06	195,1	  303,96
+
+=== TOP 5 CLIENTS ===
+Helena HolÃ½              |   49.62 $ | VIP
+Richard Cunningham	  |   47.62 $ | VIP
+Luis Rojas		  |   46.62 $ | VIP
+Ladislav KovÃ¡cs          |   45.62 $ | VIP
+Hugh O'Reilly		  |   45.62 $ | VIP
+
+Procédure PL/SQL terminée avec succès.
+
+
+Point de sauvegarde créé.
+
+81 morceaux mis a jour pour le genre : Blues
+
+Procédure PL/SQL terminée avec succès.
+
+
+NB_LIGNES_AUDIT
+---------------
+	     81
+
+
+  TRACK_ID ANCIEN_PRIX NOUVEAU_PRIX UTILISATEUR
+---------- ----------- ------------ --------------------------------------------------
+       194	   ,99	       1,09 CHINOOK
+       195	   ,99	       1,09 CHINOOK
+       196	   ,99	       1,09 CHINOOK
+       197	   ,99	       1,09 CHINOOK
+       198	   ,99	       1,09 CHINOOK
+
+
+Annulation (rollback) effectuée.
+
