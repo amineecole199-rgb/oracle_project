@@ -29,4 +29,8 @@ grant create session to hanae;
 grant dba to hanae;
 
 
-alter user caisse_1 Profile prof_caisse; 
+alter user caisse_1 Profile prof_caisse;
+
+-- manager_1 : connexion, creation de tables dans son quota et role superviseur
+grant create session, create table to manager_1;
+grant superviseur to manager_1;

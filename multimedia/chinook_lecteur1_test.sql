@@ -1,5 +1,5 @@
 -- TEST 1 (AUTORISÉ) : Consultation de la vue catalogue légère
--- Résultat attendu : Affiche les 15 lignes du catalogue multimédia
+-- Résultat attendu : Affiche les 18 lignes du catalogue multimédia
 SELECT Source_Table, Entite, Fichier, Mode_Stockage, Taille_Ko 
 FROM CHINOOK.V_SYNTHESE_MULTIMEDIA_GLOBAL;
 
@@ -11,6 +11,6 @@ SELECT * FROM CHINOOK.Album_Media;
 -- Résultat attendu : ORA-00942: table or view does not exist
 SELECT * FROM CHINOOK.Invoice_Document;
 
--- TEST 4 (BLOQUÉ - ORA-00904 / ORA-01031) : Tentative d'exécution d'une procédure d'écriture
+-- TEST 4 (BLOQUÉ - ORA-06550 / PLS-00201) : Tentative d'exécution d'une procédure d'écriture
 -- Résultat attendu : Rejeté car seul role_gestion_media possède le privilège EXECUTE
 EXEC CHINOOK.PRC_Ajouter_Media_Album(1, 'cover_album.jpg', 'image/jpeg', 'POCHETTE');

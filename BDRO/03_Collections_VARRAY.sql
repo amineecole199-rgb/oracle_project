@@ -36,6 +36,9 @@ OBJECT IDENTIFIER IS PRIMARY KEY;
 -- Les valeurs NULL ne sont pas ajoutées dans la collection.
 -- ============================================================
 
+-- Autorise les lignes vides dans la requete (sinon SQL*Plus l'interrompt)
+SET SQLBLANKLINES ON
+
 INSERT INTO customer_obj_table
 SELECT customer_obj_type(
     c.CustomerId,

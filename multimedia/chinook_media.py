@@ -2,11 +2,11 @@ import oracledb
 import json
 import os
 
-# 1. Connexion à Oracle 21c XE (Docker port 1522 -> XEPDB1)
+# 1. Connexion à Oracle 21c XE (XEPDB1)
 DB_CONFIG = {
     "user": "chinook",
-    "password": "chinook123",  
-    "dsn": "localhost:1522/XEPDB1"
+    "password": os.environ.get("CHINOOK_PWD", "chinook"),
+    "dsn": os.environ.get("CHINOOK_DSN", "localhost:1521/XEPDB1")
 }
 
 def afficher_catalogue(cursor):
@@ -82,8 +82,10 @@ if __name__ == "__main__":
             # 1. Consulter la vue catalogue
             afficher_catalogue(cursor)
 
-            # 2. Télécharger la facture PDF stockée en BLOB vers votre dossier Windows
-            telecharger_facture_pdf(cursor, invoice_id=1, dossier_sortie=r"C:\Users\essouabeny\oracle_project\media")
+            # 2. Télécharger la facture PDF stockée en BLOB vers le dossier media local
+            media_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media")
+            os.makedirs(media_dir, exist_ok=True)
+            telecharger_facture_pdf(cursor, invoice_id=1, dossier_sortie=media_dir)
 
             # 3. Lire le CLOB et le JSON de la piste #1
             lire_paroles_et_json(cursor, track_id=1)

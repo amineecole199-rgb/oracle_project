@@ -3,7 +3,7 @@
 ## 1. Objectif
 Mettre en place une **sauvegarde logique** complète du schéma `CHINOOK` dans la PDB `XEPDB1` à l'aide d'**Oracle Data Pump (`expdp`)** :
 - Sauvegarde les **tables, données, vues, index, contraintes et privilèges** dans un fichier portable `.dmp` accompagné d'un journal `.log`.
-- Complète une **sauvegarde physique (`RMAN`)** (qui sauvegarde les fichiers `.dbf` bruts pour reprise après panne matérielle).
+- Complète la **sauvegarde physique (`RMAN`, section 6)** (qui sauvegarde les fichiers `.dbf` bruts pour reprise après panne matérielle).
 
 ---
 
@@ -83,3 +83,21 @@ impdp chinook/chinook@localhost:1521/XEPDB1 schemas=CHINOOK directory=DIR_BACKUP
 | :--- | :--- | :--- |
 | `ORA-01031: privilèges insuffisants` | `CREATE DIRECTORY` exécuté en tant que `CHINOOK`. | Connexion en `SYSDBA` puis `ALTER SESSION SET CONTAINER = XEPDB1;`. |
 | `ORA-39070` / `ORA-29283` *(ouverture du fichier journal impossible)* | Chemin erroné (`DDFA DRA RSK` sans tiret) et dossier sous `C:\Users\...\Desktop` inaccessible au service `OracleServiceXE`. | Création du dossier `C:\app\backup_chinook` et mise à jour de `DIR_BACKUP`. |
+
+---
+
+## 6. Sauvegarde physique RMAN (mode ARCHIVELOG)
+
+La base est en mode **ARCHIVELOG** depuis le 17/12/2026 ; les sauvegardes et archives sont dans `C:\app\fra_chinook` (limite 20 Go).
+
+| Étape | Commande (depuis `DBA_PL_SQL`) |
+| :--- | :--- |
+| Activation (une seule fois, redémarre la base) | `sqlplus / as sysdba @archivelog.sql` |
+| Sauvegarde complète + vérification | `rman target / @rman_backup.rman` |
+| Test de récupération, étape 1 | `sqlplus / as sysdba @rman_test_avant.sql` |
+| Test de récupération, étape 2 | `rman target / @rman_test_restore.rman` |
+| Test de récupération, étape 3 | `sqlplus / as sysdba @rman_test_apres.sql` |
+
+Test réalisé le 17/12/2026 : une ligne saisie **après** la sauvegarde a été retrouvée après restauration du tablespace `TBS_CHINOOK`.
+
+À surveiller : si `C:\app\fra_chinook` atteint sa limite, la base se bloque. Relancer la sauvegarde (elle supprime les fichiers obsolètes).

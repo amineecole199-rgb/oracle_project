@@ -1,0 +1,3 @@
+# Test de recuperation, etape 2 : rman target / @rman_test_restore.rman
+RESTORE TABLESPACE XEPDB1:TBS_CHINOOK;
+RECOVER TABLESPACE XEPDB1:TBS_CHINOOK;

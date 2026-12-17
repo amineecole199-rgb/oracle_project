@@ -1,10 +1,10 @@
 -- TEST 1 (AUTORISÉ) : Consultation du catalogue multimédia via la vue
--- Résultat attendu : Affiche les 15 lignes actuelles
+-- Résultat attendu : Affiche les 18 lignes actuelles
 SELECT Source_Table, Entite, Fichier, Mode_Stockage, Taille_Ko 
 FROM CHINOOK.V_SYNTHESE_MULTIMEDIA_GLOBAL;
 
 -- TEST 2 (AUTORISÉ) : Ajout contrôlé d'un média via la procédure PL/SQL
--- Résultat attendu : Procédure PL/SQL terminée (16 lignes désormais dans la vue)
+-- Résultat attendu : Procédure PL/SQL terminée (19 lignes désormais dans la vue)
 BEGIN
     CHINOOK.PRC_Ajouter_Media_Album(6, 'cover_album.jpg', 'image/jpeg', 'VISUEL_PROMO');
     COMMIT;
