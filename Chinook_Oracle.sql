@@ -18,15 +18,15 @@
 ********************************************************************************/
 alter session set container =XEPDB1;
 --executer une fois : create user chinook identified by chinook;
-grant   create session to chinook;
-GRANT UNLIMITED TABLESPACE TO chinook;
-GRANT CREATE TABLE TO chinook;
-GRANT CREATE VIEW TO chinook;
+--grant   create session to chinook;
+--GRANT UNLIMITED TABLESPACE TO chinook;
+--GRANT CREATE TABLE TO chinook;
+--GRANT CREATE VIEW TO chinook;
 
 
 
 
-CONNECT chinook/chinook@localhost:1521/xepdb1;
+--CONNECT chinook/chinook@localhost:1521/xepdb1;
 
 
 
